@@ -3,7 +3,7 @@
 # ==============================================================================
 
 rm(list = ls())
-library(mombf)
+library(bisam)
 
 set.seed(12345)
 
@@ -150,8 +150,8 @@ DO_CENTER_X <- FALSE
 DO_SCALE_X <- FALSE
 
 # MCMC settings
-NDRAW <- 2000L
-NBURN <- 500L
+NDRAW <- 1000L
+NBURN <- 200L
 
 # Prior settings
 BETA_VARIANCE_SCALE <- 10
@@ -186,7 +186,7 @@ DO_GEWEKE_TEST <- FALSE
 # RUN MODEL
 # ==============================================================================
 
-source("./R/estimate_bisam_fun.R")
+library(bisam)
 
 data = data
 do_constant = DO_CONST
@@ -220,6 +220,7 @@ outlier_incl_beta = OUTLIER_INCL_BETA
 outlier_scale = OUTLIER_SCALE
 do_sparse_computation = DO_SPARSE_COMPUTATION
 do_geweke_test = DO_GEWEKE_TEST
+steps_to_check = "all"
 
 mod <- estimate_bisam(
   data = data,
@@ -273,8 +274,8 @@ COL_FIT  <- "#1B9E77"
 COL_IIS  <- "#762A83"
 COL_GRID <- "gray70"
 
-pdf(sprintf("./output/simulation/appendix_fig_%s.pdf", setup_type),
-    width = 16, height = 9)
+# pdf(sprintf("./output/simulation/appendix_fig_%s.pdf", setup_type),
+#     width = 16, height = 9)
 
 par(
   mfrow = c(2, 1),

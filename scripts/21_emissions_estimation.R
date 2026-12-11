@@ -25,7 +25,7 @@ library(stringr)
 library(gets)
 library(getspanel)
 library(Matrix)
-library(mombf)
+library(bisam)
 
 config <- list(
   ssvs_settings = data.frame(
@@ -38,19 +38,19 @@ config <- list(
   gets_settings = data.frame(
     gets_lvl = c(0.01,0.05)
   ),
-  date = "2026-02-27"
+  date = "2026-03-04"
 )
 
 if(is_slurm) {
   dir_res <- sprintf("./results/%s/", 
                      config$date)
   dir_data <- "./CO2DriversEU_dataset_CLEAN.csv"
-  source("../code/estimate_bisam_fun.R")
+  library(bisam)
 } else {
   dir_res <- sprintf("./output/emissions/%s/", 
                      config$date)
   dir_data <- "./data/CO2DriversEU_dataset_CLEAN.csv"
-  source("./R/estimate_bisam_fun.R")
+  library(bisam)
 }
 
 dir.create(dir_res, 
@@ -108,7 +108,7 @@ STEP_INCL_BETA <- 1
 DO_INDICATOR_SATURATION <- TRUE
 OUTLIER_INCL_ALPHA <- 1
 OUTLIER_INCL_BETA <- 10
-OUTLIER_SCALE <- 10^3
+OUTLIER_SCALE <- 10
 
 # Advanced options
 DO_SPLIT_Z <- TRUE
